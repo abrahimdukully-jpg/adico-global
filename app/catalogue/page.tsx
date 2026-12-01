@@ -14,7 +14,7 @@ type Product = {
 
 function formatPrice(product: Product) {
   const price = Number(product.retail_price ?? 0);
-  if (!Number.isFinite(price) || price <= 0) return "Price coming soon";
+  if (!Number.isFinite(price) || price <= 0) return null;
   const currency = product.currency_code || "USD";
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(price);
 }
@@ -42,8 +42,9 @@ export default async function CataloguePage() {
       <section className="catalogue-intro">
         <p className="eyebrow">ADICo Global · Liberia collection</p>
         <h1>Everyday products.<br />A connected marketplace.</h1>
-        <p>Explore products currently presented in the ADICo Global catalogue. Product details and prices are being confirmed before ordering is enabled.</p>
-        <p className="catalogue-status">Prices shown as “Price coming soon” are not yet available for purchase.</p>
+        <p>Explore products currently presented in the ADICo Global catalogue. Contact our sales team for current prices, availability and ordering information.</p>
+        <p className="catalogue-status">Prices are available upon enquiry. Our sales team will be pleased to assist.</p>
+        <Link className="primary" href="/sales-enquiry">Contact our sales team</Link>
       </section>
 
       {error ? (
@@ -54,7 +55,7 @@ export default async function CataloguePage() {
       ) : products.length === 0 ? (
         <section className="catalogue-note">
           <h2>Product listings are being prepared</h2>
-          <p>ADICo is confirming product images, specifications and retail prices before displaying listings.</p>
+          <p>ADICo is confirming product images and specifications before displaying listings.</p>
         </section>
       ) : (
         <section className="catalogue-products" aria-label="Available catalogue products">
@@ -62,20 +63,23 @@ export default async function CataloguePage() {
             <section className="catalogue-product-group" key={category}>
               <h2>{category}</h2>
               <div className="catalogue-product-grid">
-                {products.filter((product) => (product.category || "Other products") === category).map((product) => (
-                  <article className="catalogue-product-card" key={product.id}>
-                    <div className="catalogue-product-image">
-                      {product.image_url ? (
-                        <Image src={product.image_url} alt={product.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw" unoptimized style={{ objectFit: "contain" }} />
-                      ) : null}
-                    </div>
-                    <div className="catalogue-product-copy">
-                      <h3>{product.name}</h3>
-                      {product.description ? <p>{product.description}</p> : null}
-                      <strong className="catalogue-product-price">{formatPrice(product)}</strong>
-                    </div>
-                  </article>
-                ))}
+                {products.filter((product) => (product.category || "Other products") === category).map((product) => {
+                  const price = formatPrice(product);
+                  return (
+                    <article className="catalogue-product-card" key={product.id}>
+                      <div className="catalogue-product-image">
+                        {product.image_url ? (
+                          <Image src={product.image_url} alt={product.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 25vw" unoptimized style={{ objectFit: "contain" }} />
+                        ) : null}
+                      </div>
+                      <div className="catalogue-product-copy">
+                        <h3>{product.name}</h3>
+                        {product.description ? <p>{product.description}</p> : null}
+                        {price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={`/sales-enquiry?product=${encodeURIComponent(product.name)}`}>Contact Sales for Price →</Link>}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           ))}
@@ -84,8 +88,9 @@ export default async function CataloguePage() {
 
       <section className="catalogue-note">
         <h2>Ordering information</h2>
-        <p>This catalogue is for product discovery. Checkout and payment are not enabled for listings awaiting final retail prices, verified pack details, stock confirmation or applicable regulatory checks. Product images are illustrative of the listed item and final variants are subject to supplier confirmation.</p>
-        <Link href="/retailer-interest">Interested in becoming an ADICo retailer? Enquire here →</Link>
+        <p>For current prices, product availability, verified pack details and ordering assistance, please contact our sales team. Sending an enquiry does not place an order; orders and payments are subject to confirmation.</p>
+        <Link href="/sales-enquiry">Ask our sales team about a product →</Link>
+        <p><Link href="/retailer-interest">Interested in becoming an ADICo retailer? Enquire here →</Link></p>
       </section>
 
       <footer>
