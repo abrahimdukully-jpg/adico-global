@@ -31,5 +31,5 @@ export default function RetailerInterestPage() {
     <p className="privacy-link">Please read our <a href="/privacy">retailer enquiry privacy notice</a> before submitting.</p>
     <button disabled={busy}>{busy?"Submitting…":"Submit enquiry"}</button>
     {notice&&<p role="status" className="notice">{notice}</p>}
-  </form></section></main>;
+  </form></section><footer className="form-footer">© {new Date().getFullYear()} ADICo Global. All rights reserved. · Connecting People. Creating Opportunities.</footer></main>;
 }
