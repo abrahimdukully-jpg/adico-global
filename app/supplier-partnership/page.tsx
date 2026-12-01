@@ -29,5 +29,5 @@ export default function SupplierPartnershipPage(){
  <label>Additional message<textarea name="additional_message" rows={4} maxLength={2000}/></label>
  <label className="consent"><input type="checkbox" name="consent_to_contact" value="true" required/> I confirm that I am authorised to submit this enquiry and agree that ADICo Global may contact my company about potential supply and distribution arrangements.</label>
  <button disabled={busy}>{busy?"Submitting…":"Submit supplier proposal"}</button>{notice&&<p role="status" className="notice">{notice}</p>}
- </form></section></main>;
+ </form></section><footer className="form-footer">© {new Date().getFullYear()} ADICo Global. All rights reserved. · Connecting People. Creating Opportunities.</footer></main>;
 }
