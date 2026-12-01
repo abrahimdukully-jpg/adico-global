@@ -54,7 +54,7 @@
 ## Financial rules and remaining confirmation
 - **Confirmed commission rule (Option A):** retailer commission is 10% of the final retail selling price for eligible completed and settled sales. It is not 10% of ADICo's profit.
 - The commission base is settled sale value; define treatment of discounts, taxes, delivery fees, partial refunds and chargebacks in the retailer agreement and ledger before payouts are enabled.
-- The repository README currently records a 30% markup on wholesale cost, while the owner's later business direction has discussed a 40% ADICo retail profit/markup. Do not silently change the product pricing rule based on the commission choice. Confirm the retail pricing policy separately before production pricing and margin reporting.
+- **Confirmed retail pricing rule:** apply a 40% markup to wholesale cost (wholesale cost × 1.40). Keep wholesale costs confidential and never expose them in public catalogue or customer-facing materials.
 
 The live database currently constrains retailer-interest requests, retailer records, warehouses and customer orders to Liberia (LR) and Norway (NO). A worldwide product strategy therefore requires a reviewed schema and market-readiness migration before onboarding can be offered globally.
 
