@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" role="img" aria-labelledby="t d"><title id="t">ADICo Global</title><desc id="d">Gold and charcoal globe logo with Connecting People. Creating Opportunities.</desc><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d17b"/><stop offset=".48" stop-color="#c18a20"/><stop offset="1" stop-color="#8b5d0d"/></linearGradient><linearGradient id="ash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#59616a"/><stop offset="1" stop-color="#202a33"/></linearGradient></defs><g transform="translate(7 8)"><circle cx="82" cy="82" r="70" fill="none" stroke="url(#ash)" stroke-width="8"/><circle cx="82" cy="82" r="59" fill="url(#gold)" opacity=".96"/><path d="M27 65 44 49l8-18 17-5 8 12 17-4 8 13 19 5 12 18-9 10-15-3-8 14-17 3-6 17-17 2-9-16-17-7-8-16z" fill="#fff" opacity=".95"/><path d="m81 82 12-7 12 5 4 12-9 10-2 18-13 11-10-13 2-17-8-9z" fill="#fff" opacity=".95"/><path d="M9 109C39 146 112 165 164 117" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/><path d="M15 52C42-1 117-13 158 29" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/></g><text x="185" y="86" font-family="Arial,Helvetica,sans-serif" font-size="75" font-weight="800" letter-spacing="-4" fill="#303943">ADICo</text><text x="185" y="147" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="800" letter-spacing="-2" fill="url(#gold)">Global</text><text x="187" y="172" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="600" fill="#343b42">Connecting People. Creating Opportunities.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+<title id="title">ADICo Global</title><desc id="desc">Gold and navy globe with the silhouette of Africa, orbiting gold bands, ADICo in navy, Global in gold, and the tagline Connecting People. Creating Opportunities.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d47b"/><stop offset=".48" stop-color="#c59636"/><stop offset="1" stop-color="#9d6c19"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26365d"/><stop offset="1" stop-color="#172746"/></linearGradient>
+</defs>
+<g transform="translate(16 18)">
+ <circle cx="111" cy="105" r="91" fill="none" stroke="url(#navy)" stroke-width="9"/>
+ <path d="M33 64C52 20 91 1 137 10" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M18 142C52 203 139 214 190 150" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+ <path d="M61 35l17-8 13 6 10 16 18 7 17 17-7 14-16 1-10 14-12 5-1 18-10 14-12-6-7-20-17-8-10-19 4-22z" fill="url(#gold)"/>
+ <path d="M117 115l13-7 11 8-4 17-12 12-7 20-13-5-5-19 7-14z" fill="url(#gold)"/>
+ <path d="M29 73C12 111 23 155 59 181" fill="none" stroke="#c9a04a" stroke-width="5" opacity=".75"/>
+</g>
+<text x="238" y="111" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="700" letter-spacing="-5" fill="#26365d">ADICo</text>
+<text x="240" y="188" font-family="Arial,Helvetica,sans-serif" font-size="73" font-weight="500" letter-spacing="-3" fill="#bd8b2c">Global</text>
+<text x="244" y="221" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" letter-spacing="-.3" fill="#26365d">Connecting People. Creating Opportunities.</text>
+</svg>
