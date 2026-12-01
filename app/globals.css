@@ -62,3 +62,11 @@ html,body{width:100%;min-width:320px;margin:0;padding:0}body{overflow-x:hidden}.
 .reference-footer-logo .brand-wordmark small{font-size:7px;color:#fff}
 @media(max-width:900px){.reference-header{flex-direction:column;align-items:flex-start;gap:12px}.reference-header nav{justify-content:flex-start;width:100%}.reference-logo{flex-basis:auto}}
 @media(max-width:600px){.brand-globe{width:58px;height:58px;flex-basis:58px;font-size:42px}.brand-wordmark strong{font-size:32px}.brand-wordmark b{font-size:27px}.reference-header nav{gap:8px 12px}.reference-header nav a{font-size:12px}}
+
+/* Official ADICo Global logo: remove fallback blue linked text */
+.reference-header .reference-logo{display:flex;align-items:center;flex:0 0 300px;width:300px;max-width:34vw;text-decoration:none!important;color:inherit!important;line-height:0}
+.reference-header .reference-logo img{display:block;width:100%;height:auto;max-height:96px;object-fit:contain}
+.reference-footer-logo{display:flex;align-items:center}
+.reference-footer-logo img{display:block;width:230px;height:auto;max-height:76px;object-fit:contain}
+.reference-header .reference-logo:link,.reference-header .reference-logo:visited,.reference-header .reference-logo:hover{text-decoration:none!important;color:inherit!important}
+@media(max-width:900px){.reference-header .reference-logo{flex-basis:260px;width:260px;max-width:80vw}}
