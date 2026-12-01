@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "ADICo Global",
+    "slug": "adico-global",
+    "scheme": "adicoglobal",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.adicoglobal.app"
+    },
+    "android": {
+      "package": "com.adicoglobal.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
