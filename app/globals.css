@@ -70,3 +70,11 @@ html,body{width:100%;min-width:320px;margin:0;padding:0}body{overflow-x:hidden}.
 .reference-footer-logo img{display:block;width:250px;height:auto;max-height:82px;object-fit:contain}
 .reference-header .reference-logo:link,.reference-header .reference-logo:visited,.reference-header .reference-logo:hover{text-decoration:none!important;color:inherit!important}
 @media(max-width:900px){.reference-header .reference-logo{display:flex;align-items:center;flex:0 0 330px;width:330px;max-width:34vw;text-decoration:none!important;color:inherit!important;line-height:0}}
+
+/* Brand-logo social links */
+.reference-social-icons{display:flex;align-items:center;gap:12px}
+.reference-social-icons a{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#343c44;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.reference-social-icons a:hover{transform:translateY(-2px);background:#e8bd58}
+.reference-social-icons svg{display:block;width:22px;height:22px}
+.reference-social-icons .social-facebook{background:#1877f2;color:#fff}
+.reference-social-icons .social-facebook:hover{background:#0d65d9}
