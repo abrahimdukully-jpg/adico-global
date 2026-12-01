@@ -91,3 +91,12 @@ html,body{width:100%;min-width:320px;margin:0;padding:0}body{overflow-x:hidden}.
 .reference-copyright{font-size:12px;line-height:1.55}
 @media(max-width:760px){.reference-footer{grid-template-columns:1fr 1fr}.reference-social{align-items:flex-start}.reference-social-icons{gap:10px!important}}
 @media(max-width:430px){.reference-footer{grid-template-columns:1fr}.reference-social{align-items:flex-start}}
+
+
+/* Final footer brand and social icon sizing correction */
+.reference-footer-logo{display:flex;align-items:center;min-width:0}
+.reference-footer-logo img{width:250px!important;height:auto!important;max-height:78px!important;object-fit:contain!important}
+.reference-social-icons{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.reference-social-icons a.social-facebook{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;background:#1877f2!important;color:#fff!important}
+.reference-social-icons a.social-facebook svg{display:block!important;width:21px!important;height:21px!important;min-width:21px!important;max-width:21px!important;min-height:21px!important;max-height:21px!important;flex:0 0 21px!important}
+.reference-social-icons a.social-facebook svg path{fill:#fff!important}
