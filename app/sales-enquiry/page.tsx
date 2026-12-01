@@ -35,5 +35,5 @@ export default function SalesEnquiryPage() {
     <p className="privacy-link">Please read our <a href="/privacy">privacy notice</a> before submitting.</p>
     <button disabled={busy||product.trim().length<2}>{busy?"Submitting…":"Send sales enquiry"}</button>
     {notice&&<p role="status" className="notice">{notice}</p>}
-  </form></section></main>;
+  </form></section><footer className="form-footer">© {new Date().getFullYear()} ADICo Global. All rights reserved. · Connecting People. Creating Opportunities.</footer></main>;
 }
