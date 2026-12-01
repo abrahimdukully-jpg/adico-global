@@ -31,7 +31,8 @@
 - Retailer application and approval.
 - Consignment stock allocations, receipts, stock counts and returns.
 - Sales reporting, settlement records and commission ledger.
-- Server-side commission calculation only after the commission base and margin policy are confirmed.
+- Retailer commission is 10% of the final retail selling price for eligible completed and settled sales (Option A, confirmed by the owner).
+- Calculate commission server-side only; apply it once per eligible settled sale, with auditable adjustments for refunds, cancellations and chargebacks.
 
 ### Phase 5 — customer commerce
 - Country-aware catalogue and pricing.
@@ -50,8 +51,10 @@
 - Store listing, privacy policy, support and incident response.
 - Staged country activation with monitoring and rollback.
 
-## Decisions required before financial features
-The repository README and commerce schema currently describe a 30% markup on wholesale cost and a 10% commission on the final retail selling price. The user's more recent business direction describes a 40% ADICo retail profit and the retailer receiving 10% of that profit. These are materially different calculations and must not be silently combined. Confirm the exact formula before implementing commissions or retailer statements.
+## Financial rules and remaining confirmation
+- **Confirmed commission rule (Option A):** retailer commission is 10% of the final retail selling price for eligible completed and settled sales. It is not 10% of ADICo's profit.
+- The commission base is settled sale value; define treatment of discounts, taxes, delivery fees, partial refunds and chargebacks in the retailer agreement and ledger before payouts are enabled.
+- The repository README currently records a 30% markup on wholesale cost, while the owner's later business direction has discussed a 40% ADICo retail profit/markup. Do not silently change the product pricing rule based on the commission choice. Confirm the retail pricing policy separately before production pricing and margin reporting.
 
 The live database currently constrains retailer-interest requests, retailer records, warehouses and customer orders to Liberia (LR) and Norway (NO). A worldwide product strategy therefore requires a reviewed schema and market-readiness migration before onboarding can be offered globally.
 
