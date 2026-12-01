@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function SalesEnquiryPage() {
-  const params=useSearchParams();
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
-  const [product,setProduct]=useState(params.get("product")||"");
+  const [product,setProduct]=useState("");
+  useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get("product");
+    if (selected) setProduct(selected);
+  }, []);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formElement=event.currentTarget;
