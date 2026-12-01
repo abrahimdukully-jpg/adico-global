@@ -121,3 +121,38 @@ html,body{width:100%;min-width:320px;margin:0;padding:0}body{overflow-x:hidden}.
 .about-cta>div:last-child{display:flex;gap:12px;flex-wrap:wrap}
 .about-cta a{color:#8c6112;text-decoration:none;font-weight:800;white-space:nowrap}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}.about-model{grid-template-columns:1fr;padding-top:35px;padding-bottom:35px}.about-model h2,.about-market h2{font-size:27px}.about-cta{align-items:flex-start;flex-direction:column}.about-market{padding-top:35px;padding-bottom:35px}}
+
+/* Dedicated, isolated About page styles */
+.about-page{min-height:100vh;background:#f8f8f6;color:#28323b;font-family:Arial,Helvetica,sans-serif}
+.about-utility{min-height:40px;padding:8px clamp(18px,5vw,70px);background:#343d46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:12px}
+.about-utility>div{display:flex;gap:24px}.about-utility a{color:#fff;text-decoration:none}
+.about-header{min-height:108px;padding:12px clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:25px;background:#fff;border-bottom:1px solid #e7e4dc}
+.about-brand{display:block;width:300px;flex:0 0 300px}.about-brand img{display:block;width:100%;height:auto}
+.about-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.7vw,24px);flex-wrap:wrap}
+.about-header nav a{font-size:13px;font-weight:700;color:#28323b;text-decoration:none;white-space:nowrap}
+.about-header nav a.current{background:#b7831e;color:#fff;padding:11px 15px;border-radius:7px}
+.about-hero{padding:70px clamp(22px,7vw,100px);background:linear-gradient(115deg,#263541,#45515a);color:#fff}
+.about-label{font-size:11px;font-weight:800;letter-spacing:.17em;color:#c99a38;margin:0 0 13px}
+.about-hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.08;letter-spacing:-.04em;margin:0 0 17px}.about-hero h1 em{font-style:normal;color:#edc15e}
+.about-hero>p:not(.about-label){font-size:17px;line-height:1.65;max-width:680px;color:#edf0f1}
+.about-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:26px}.about-buttons a{padding:14px 19px;background:#e7b64c;color:#1f2b34;text-decoration:none;font-weight:700;border-radius:7px;font-size:13px}.about-buttons a+ a{background:transparent;border:1px solid #e7b64c;color:#fff}.about-buttons span{margin-left:13px}
+.about-content{padding:58px clamp(22px,7vw,100px);background:#fff}
+.about-intro{max-width:880px}.about-intro h2,.about-partnership h2,.about-markets h2{font-size:clamp(28px,3.5vw,40px);line-height:1.2;margin:0 0 17px;color:#28323b}
+.about-intro>p:not(.about-label),.about-partnership>div>p:not(.about-label),.about-markets>p:not(.about-label){font-size:15px;line-height:1.8;color:#58616a;max-width:900px}
+.about-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.about-pillars article{padding:25px;border:1px solid #e7e3da;border-radius:10px;background:#faf9f6}
+.about-pillars article>span{display:inline-block;color:#b7831e;font-size:12px;font-weight:800;letter-spacing:.1em}
+.about-pillars h3{font-size:20px;margin:15px 0 8px}.about-pillars p{font-size:14px;line-height:1.65;color:#626b72;margin:0}
+.about-partnership{padding:56px clamp(22px,7vw,100px);display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center;background:#303c46;color:#fff}
+.about-partnership h2{color:#fff}.about-partnership>div>p:not(.about-label){color:#e5e9eb}
+.about-partnership>div>a{display:inline-block;margin-top:13px;color:#f0c15d;text-decoration:none;font-weight:800}
+.about-partnership aside{background:#fff;color:#303c46;border-radius:10px;padding:25px}.about-partnership aside h3{margin:0 0 12px}.about-partnership aside ul{padding-left:20px;margin:0}.about-partnership aside li{padding:7px 0;line-height:1.5}
+.about-markets{padding:55px clamp(22px,7vw,100px);background:#f8f8f6}
+.about-contact{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px;margin-top:25px;border:1px solid #e5d7b8;background:#fff;border-radius:10px}
+.about-contact h3{font-size:21px;margin:0 0 7px}.about-contact p{margin:0;color:#606971;font-size:14px}.about-contact>div+div{display:flex;gap:18px;flex-wrap:wrap}.about-contact a{color:#946914;text-decoration:none;font-weight:800;white-space:nowrap}
+.about-footer{display:grid;grid-template-columns:1.1fr 2fr 1fr 1fr;gap:22px;align-items:center;padding:23px clamp(22px,4vw,60px);background:#343d46;color:#fff}
+.about-footer-logo{border-right:1px solid #879098;padding-right:20px}.about-footer-logo img{display:block;width:220px;max-width:100%;height:auto}
+.about-footer h3{font-size:13px;margin:0 0 10px}.about-footer nav{display:flex;gap:8px 13px;flex-wrap:wrap}.about-footer nav a{font-size:11px;color:#fff;text-decoration:none}
+.about-follow{border-left:1px solid #879098;padding-left:22px}.about-follow a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1877f2;color:#fff}.about-follow svg{width:20px;height:20px}.about-footer small{text-align:right;font-size:11px;line-height:1.5}
+@media(max-width:900px){.about-header{align-items:flex-start;flex-direction:column}.about-header nav{justify-content:flex-start}.about-footer{grid-template-columns:1fr 2fr}.about-follow{border-left:0;padding-left:0}}
+@media(max-width:650px){.about-utility{align-items:flex-start;flex-direction:column}.about-utility>div{gap:15px;flex-wrap:wrap}.about-brand{width:250px;flex-basis:auto}.about-pillars,.about-partnership{grid-template-columns:1fr}.about-hero{padding-top:52px;padding-bottom:52px}.about-contact{align-items:flex-start;flex-direction:column}.about-footer{grid-template-columns:1fr}.about-footer-logo{border-right:0;border-bottom:1px solid #879098;padding:0 0 15px}.about-footer small{text-align:left}}
