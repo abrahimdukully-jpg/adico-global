@@ -44,3 +44,21 @@ body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-s
 
 /* Full-width layout safeguards */
 html,body{width:100%;min-width:320px;margin:0;padding:0}body{overflow-x:hidden}.reference-home{display:block;width:100%;max-width:none;min-height:100vh;margin:0;padding:0;position:relative;isolation:isolate}.reference-home img{max-width:100%}.reference-topbar,.reference-header,.reference-hero,.reference-benefits,.reference-catalogue,.reference-footer{width:100%;max-width:none;margin-left:0;margin-right:0}.reference-footer-logo img{filter:none}@media(max-width:1100px){.reference-header{flex-direction:column;align-items:flex-start}.reference-header nav{width:100%}}
+/* Header repair: keep the full navigation visible and use a robust text logo */
+.reference-header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;min-height:118px;padding:12px clamp(18px,3.5vw,55px)}
+.reference-logo{display:flex;align-items:center;gap:10px;flex:0 0 285px;width:285px;min-width:0;text-decoration:none;color:#303943}
+.brand-globe{display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border:5px solid #b98722;border-radius:50%;color:#b98722;font-size:58px;line-height:1;background:radial-gradient(circle at 35% 30%,#f8e1a6,#fff 65%);text-shadow:1px 1px #6e521b}
+.brand-wordmark{display:flex;flex-direction:column;line-height:.92;white-space:nowrap}
+.brand-wordmark strong{font-size:40px;letter-spacing:-2px;color:#303943}
+.brand-wordmark b{font-size:33px;letter-spacing:-1px;color:#b98722}
+.brand-wordmark small{font-size:8px;line-height:1.2;color:#303943;margin-top:6px}
+.reference-header nav{display:flex;flex:1;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 17px}
+.reference-header nav a{font-size:13px}
+.reference-header nav a.active{padding:10px 16px}
+.reference-footer-logo{display:flex;align-items:center;gap:8px;border-right:1px solid #c6c9cb;padding-right:18px}
+.reference-footer-logo .brand-globe{width:58px;height:58px;flex-basis:58px;font-size:42px;border-width:4px}
+.reference-footer-logo .brand-wordmark strong{font-size:30px;color:#fff}
+.reference-footer-logo .brand-wordmark b{font-size:26px}
+.reference-footer-logo .brand-wordmark small{font-size:7px;color:#fff}
+@media(max-width:900px){.reference-header{flex-direction:column;align-items:flex-start;gap:12px}.reference-header nav{justify-content:flex-start;width:100%}.reference-logo{flex-basis:auto}}
+@media(max-width:600px){.brand-globe{width:58px;height:58px;flex-basis:58px;font-size:42px}.brand-wordmark strong{font-size:32px}.brand-wordmark b{font-size:27px}.reference-header nav{gap:8px 12px}.reference-header nav a{font-size:12px}}
