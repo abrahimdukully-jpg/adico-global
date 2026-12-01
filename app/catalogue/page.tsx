@@ -93,10 +93,14 @@ export default async function CataloguePage() {
         <p><Link href="/retailer-interest">Interested in becoming an ADICo retailer? Enquire here →</Link></p>
       </section>
 
-      <footer>
-        <span>ADICo GLOBAL</span>
-        <span>Connecting People. Creating Opportunities.</span>
-        <small>Initial market: Liberia · Product availability subject to confirmation.</small>
+      <footer className="site-footer">
+        <div className="footer-main">
+          <div className="footer-brand"><Image src="/adico-global-logo.svg" alt="ADICo Global" width={260} height={70}/><p>Connecting People. Creating Opportunities.</p></div>
+          <div><h3>Explore</h3><Link href="/">Home</Link><Link href="/catalogue">Product catalogue</Link><Link href="/retailer-interest">Become a retailer</Link></div>
+          <div><h3>Business</h3><Link href="/supplier-partnership">Supplier partnerships</Link><Link href="/sales-enquiry">Contact sales</Link></div>
+          <div><h3>Information</h3><Link href="/privacy">Privacy notice</Link><span>Availability subject to local requirements.</span></div>
+        </div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} ADICo Global. All rights reserved.</span><span>Owned and operated by ADICo</span></div>
       </footer>
     </main>
   );
