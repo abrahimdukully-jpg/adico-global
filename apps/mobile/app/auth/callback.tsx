@@ -33,6 +33,6 @@ export default function AuthCallbackScreen() {
     return () => { active = false; };
   }, [params.code, params.error_description]);
 
-  return <View style={styles.page}><ActivityIndicator size="large" color="#c52d35" /><Text style={styles.text}>{message}</Text></View>;
+  return <View style={styles.page}><ActivityIndicator size="large" color="#C6A04A" /><Text style={styles.text}>{message}</Text></View>;
 }
-const styles = StyleSheet.create({ page: { flex: 1, alignItems: "center", justifyContent: "center", padding: 28, gap: 18, backgroundColor: "#f6f8fb" }, text: { color: "#142744", fontSize: 16, textAlign: "center", lineHeight: 24 } });
+const styles = StyleSheet.create({ page: { flex: 1, alignItems: "center", justifyContent: "center", padding: 28, gap: 18, backgroundColor: "#F7F6F2" }, text: { color: "#343434", fontSize: 16, textAlign: "center", lineHeight: 24 } });
