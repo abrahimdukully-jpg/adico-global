@@ -5,9 +5,10 @@ export default function SignInPage() {
   return <main className="admin-page">
     <Link href="/">← ADICo Global</Link>
     <p className="eyebrow">Secure account access</p>
-    <h1>Sign in</h1>
-    <p>Sign in with your ADICo Global administrator email and password. Administrator tools are available only to authorised admin accounts.</p>
+    <h1>Log in to ADICo Global</h1>
+    <p>Use the same secure login for your authorised ADICo Global account. After sign-in, you will be directed to the workspace assigned to your account.</p>
     <SignInForm />
     <p><Link href="/forgot-password">Set up or reset your password</Link></p>
+    <p><small>Retailer access requires ADICo approval. Supplier portal access will be enabled when supplier accounts and permissions are introduced.</small></p>
   </main>;
 }
