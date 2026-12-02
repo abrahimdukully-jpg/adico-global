@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const message=String(body.message??"").trim();
     if(full_name.length<2||full_name.length>120) return NextResponse.json({error:"Enter a valid full name."},{status:400});
     if(email.length>254||!emailPattern.test(email)) return NextResponse.json({error:"Enter a valid email address."},{status:400});
-    if(!["LR","NO"].includes(country_code)) return NextResponse.json({error:"Select Liberia or Norway."},{status:400});
+    if(!/^[A-Z]{2}$/.test(country_code)) return NextResponse.json({error:"Select a valid country."},{status:400});
     if(!allowedTypes.includes(business_type)) return NextResponse.json({error:"Select a valid business type."},{status:400});
     if(business_name.length>160||message.length>1500) return NextResponse.json({error:"One of the fields is too long."},{status:400});
     if(body.consent_to_contact!=="true") return NextResponse.json({error:"Consent is required to submit."},{status:400});
