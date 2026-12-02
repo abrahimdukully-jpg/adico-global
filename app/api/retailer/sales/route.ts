@@ -7,8 +7,11 @@ export async function POST(request:Request){
  const supabase=await createClient();
  const {data:{user}}=await supabase.auth.getUser();
  if(!user)return NextResponse.json({error:"Sign in required."},{status:401});
- const {data:profile}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
- if(profile?.role!=="retailer")return NextResponse.json({error:"An active retailer account is required."},{status:403});
+ const [{data:profile},{data:application}]=await Promise.all([
+  supabase.from("profiles").select("role").eq("id",user.id).maybeSingle(),
+  supabase.from("retailer_applications").select("id").eq("user_id",user.id).eq("status","approved").maybeSingle()
+ ]);
+ if(profile?.role!=="retailer"||!application)return NextResponse.json({error:"An ADICo-approved retailer account is required."},{status:403});
  const form=await request.formData();
  const amount=Number(form.get("gross_amount")),currency=String(form.get("currency")??"");
  if(!Number.isFinite(amount)||amount<=0||amount>100000000||!currencies.includes(currency))return NextResponse.json({error:"Enter a valid final retail amount and currency."},{status:400});
