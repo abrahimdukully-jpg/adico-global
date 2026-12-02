@@ -18,14 +18,22 @@ export default function SignInForm() {
     try {
       const supabase = createClient();
       const { error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (signInError) throw signInError;
+      if (signInError) throw new Error("Email or password is incorrect. Please try again.");
       const { data: role, error: roleError } = await supabase.rpc("current_role");
-      if (roleError) throw new Error("Your account role could not be verified. Please contact ADICo support.");
-      if (role !== "admin") {
+      if (roleError || !role) {
         await supabase.auth.signOut();
-        throw new Error("This account is not authorised for administrator access.");
+        throw new Error("We could not verify your ADICo Global account role. Please contact support.");
       }
-      router.replace("/admin/inventory");
+      if (role === "admin") {
+        router.replace("/admin/inventory");
+      } else if (role === "retailer") {
+        router.replace("/retailer/sales");
+      } else if (role === "regional_rep") {
+        router.replace("/regional");
+      } else {
+        await supabase.auth.signOut();
+        throw new Error("This account does not have an active ADICo Global portal role. Please contact ADICo support.");
+      }
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to sign in. Please try again.");
@@ -34,10 +42,10 @@ export default function SignInForm() {
     }
   }
 
-  return <form onSubmit={submit} className="inventory-form" style={{maxWidth: "480px", marginTop: "24px"}}>
+  return <form onSubmit={submit} className="inventory-form" style={{maxWidth:"480px",marginTop:"24px"}}>
     <label>Email address<input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} /></label>
     <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} /></label>
     {error && <p role="alert" style={{color:"#b45309"}}>{error}</p>}
-    <button type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in as administrator"}</button>
+    <button type="submit" disabled={busy}>{busy ? "Signing in…" : "Log in"}</button>
   </form>;
 }
