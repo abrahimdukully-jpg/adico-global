@@ -18,9 +18,9 @@ export default function RetailerScreen() {
         <Text style={styles.item}>04  Sales and eligible commissions are recorded under the retailer agreement.</Text>
       </View>
       <Text style={styles.note}>
-        Retailer registration is not yet open in every country. Country availability, commission
-        calculations, product range, payments and fulfilment will be confirmed before applications
-        are accepted in each market.
+        Retailer enquiries are welcome from businesses in all countries. ADICo will assess each market
+        separately before activating retailer accounts, products, payments or fulfilment, subject to
+        local legal, tax and operational requirements.
       </Text>
       <Link href="https://adico-global.com/retailer-interest" style={styles.button}>Visit retailer enquiry page  →</Link>
     </ScrollView>
