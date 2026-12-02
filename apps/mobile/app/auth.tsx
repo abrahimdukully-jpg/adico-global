@@ -12,7 +12,7 @@ export default function AuthScreen() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [country, setCountry] = useState<"LR" | "NO">("LR");
+  const [country, setCountry] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit() {
@@ -29,7 +29,7 @@ export default function AuthScreen() {
       Alert.alert("Password too short", "Use at least 8 characters.");
       return;
     }
-    if (mode === "signup" && fullName.trim().length < 2) {
+    if (mode === "signup" && country.trim().length < 2) {\n      Alert.alert("Country required", "Enter the country where you plan to operate.");\n      return;\n    }\n    if (mode === "signup" && fullName.trim().length < 2) {
       Alert.alert("Name required", "Enter your full name.");
       return;
     }
@@ -39,7 +39,7 @@ export default function AuthScreen() {
         const { error } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
-          options: { emailRedirectTo: redirectTo, data: { full_name: fullName.trim(), country_code: country } },
+          options: { emailRedirectTo: redirectTo, data: { full_name: fullName.trim(), country_of_operation: country.trim() } },
         });
         if (error) throw error;
         Alert.alert("Check your email", "We have requested an email confirmation. Open the verification link on this device to activate your ADICo Global account. Retailer access remains subject to ADICo approval.");
