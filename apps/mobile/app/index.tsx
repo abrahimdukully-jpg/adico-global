@@ -10,24 +10,15 @@ export default function HomeScreen() {
       <View style={styles.brandMark}><Text style={styles.brandLetters}>AD</Text></View>
       <Text style={styles.eyebrow}>CONNECTING PEOPLE. CREATING OPPORTUNITIES.</Text>
       <Text style={styles.title}>A connected marketplace for everyday products.</Text>
-      <Text style={styles.copy}>
-        Discover consumer products and explore retailer opportunities with ADICo Global.
-        Our marketplace is being prepared for eligible markets around the world.
-      </Text>
-      <Link href="/catalogue" style={styles.primary}>Explore product catalogue  →</Link>
+      <Text style={styles.copy}>Discover consumer products and explore retailer opportunities with ADICo Global. Our marketplace is being prepared for eligible markets around the world.</Text>
+      <Link href="/auth" style={styles.primary}>Sign in / Create account  →</Link>
+      <Link href="/catalogue" style={styles.secondary}>Explore product catalogue  →</Link>
       <Link href="/retailer" style={styles.secondary}>Retailer opportunities  →</Link>
-      <View style={styles.notice}>
-        <Text style={styles.noticeTitle}>A marketplace built for local readiness</Text>
-        <Text style={styles.noticeCopy}>
-          Product availability, retailer onboarding, payments and delivery depend on local
-          approvals and operational readiness. An enquiry does not guarantee approval.
-        </Text>
-      </View>
+      <View style={styles.notice}><Text style={styles.noticeTitle}>A marketplace built for local readiness</Text><Text style={styles.noticeCopy}>Product availability, retailer onboarding, payments and delivery depend on local approvals and operational readiness. An enquiry does not guarantee approval.</Text></View>
       <Text style={styles.footer}>Owned and operated by ADICo</Text>
     </ScrollView>
   );
 }
-
 const styles = StyleSheet.create({
   page: { padding: 24, paddingTop: 34, paddingBottom: 48, gap: 18 },
   brandMark: { width: 64, height: 64, borderRadius: 18, backgroundColor: navy, alignItems: "center", justifyContent: "center", borderBottomWidth: 5, borderBottomColor: red },
