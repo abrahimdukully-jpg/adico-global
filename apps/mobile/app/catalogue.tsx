@@ -45,7 +45,7 @@ export default function CatalogueScreen() {
     <View style={styles.page}>
       <Text style={styles.heading}>Explore our products</Text>
       <Text style={styles.subheading}>Current listings and availability depend on your market.</Text>
-      {loading ? <ActivityIndicator size="large" color="#c52d35" style={styles.loader} /> :
+      {loading ? <ActivityIndicator size="large" color="#C6A04A" style={styles.loader} /> :
         error ? <Text style={styles.message}>{error}</Text> :
         products.length === 0 ? <Text style={styles.message}>Product listings are being prepared.</Text> :
         <FlatList
@@ -71,19 +71,19 @@ export default function CatalogueScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, padding: 18 },
-  heading: { color: "#142744", fontSize: 25, fontWeight: "800" },
-  subheading: { color: "#64748b", lineHeight: 21, marginTop: 6, marginBottom: 16 },
+  page: { flex: 1, padding: 18, backgroundColor: "#F7F6F2" },
+  heading: { color: "#343434", fontSize: 25, fontWeight: "800" },
+  subheading: { color: "#777773", lineHeight: 21, marginTop: 6, marginBottom: 16 },
   loader: { marginTop: 48 },
   message: { color: "#526176", padding: 18, backgroundColor: "#fff", borderRadius: 12 },
   list: { gap: 12, paddingBottom: 24 },
-  card: { flexDirection: "row", gap: 14, padding: 12, backgroundColor: "#fff", borderRadius: 14, borderWidth: 1, borderColor: "#e4e9f0" },
+  card: { flexDirection: "row", gap: 14, padding: 12, backgroundColor: "#fff", borderRadius: 14, borderWidth: 1, borderColor: "#DED9CC" },
   image: { width: 104, height: 116, backgroundColor: "#fff" },
-  imagePlaceholder: { width: 104, height: 116, alignItems: "center", justifyContent: "center", backgroundColor: "#edf1f6" },
+  imagePlaceholder: { width: 104, height: 116, alignItems: "center", justifyContent: "center", backgroundColor: "#EEECE5" },
   cardCopy: { flex: 1, justifyContent: "center", gap: 5 },
-  category: { color: "#c52d35", fontSize: 10, fontWeight: "800", letterSpacing: 1 },
-  name: { color: "#142744", fontSize: 16, fontWeight: "800" },
-  description: { color: "#64748b", fontSize: 12, lineHeight: 17 },
-  price: { color: "#142744", fontSize: 12, fontWeight: "700", marginTop: 3 },
+  category: { color: "#C6A04A", fontSize: 10, fontWeight: "800", letterSpacing: 1 },
+  name: { color: "#343434", fontSize: 16, fontWeight: "800" },
+  description: { color: "#777773", fontSize: 12, lineHeight: 17 },
+  price: { color: "#343434", fontSize: 12, fontWeight: "700", marginTop: 3 },
   footnote: { color: "#7b8798", fontSize: 11, lineHeight: 16, marginTop: 12 }
 });
