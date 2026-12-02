@@ -3,8 +3,8 @@ import { Link, router } from "expo-router";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
 
-const navy = "#142744";
-const red = "#c52d35";
+const navy = "#343434";
+const red = "#C6A04A";
 const redirectTo = "adicoglobal://auth/callback";
 
 export default function AuthScreen() {
@@ -97,25 +97,25 @@ export default function AuthScreen() {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: "#f6f8fb" },
+  flex: { flex: 1, backgroundColor: "#F7F6F2" },
   page: { padding: 24, paddingTop: 30, paddingBottom: 48, gap: 12 },
-  brand: { width: 56, height: 56, borderRadius: 16, backgroundColor: navy, borderBottomWidth: 4, borderBottomColor: red, alignItems: "center", justifyContent: "center", marginBottom: 8 },
+  brand: { width: 56, height: 56, borderRadius: 28, backgroundColor: navy, borderBottomWidth: 4, borderWidth: 2, borderColor: red, alignItems: "center", justifyContent: "center", marginBottom: 8 },
   brandText: { color: "#fff", fontWeight: "900", fontSize: 23 },
   eyebrow: { color: red, fontWeight: "800", fontSize: 11, letterSpacing: 1.1 },
   title: { color: navy, fontSize: 30, fontWeight: "800" },
-  subtitle: { color: "#526176", lineHeight: 22, marginBottom: 8 },
+  subtitle: { color: "#777773", lineHeight: 22, marginBottom: 8 },
   label: { color: navy, fontWeight: "700", marginTop: 6 },
-  input: { backgroundColor: "#fff", borderColor: "#dbe2ec", borderWidth: 1, borderRadius: 10, padding: 14, color: navy },
+  input: { backgroundColor: "#fff", borderColor: "#DED9CC", borderWidth: 1, borderRadius: 10, padding: 14, color: navy },
   countryRow: { flexDirection: "row", gap: 10 },
   country: { flex: 1, borderWidth: 1, borderColor: "#dbe2ec", backgroundColor: "#fff", borderRadius: 10, padding: 13, alignItems: "center" },
-  countryActive: { borderColor: navy, backgroundColor: "#eaf0f7" },
+  countryActive: { borderColor: navy, backgroundColor: "#EEECE5" },
   countryText: { color: "#526176", fontWeight: "700" },
   countryTextActive: { color: navy },
-  note: { color: "#64748b", fontSize: 12, lineHeight: 18 },
+  note: { color: "#777773", fontSize: 12, lineHeight: 18 },
   button: { backgroundColor: red, borderRadius: 11, padding: 16, alignItems: "center", marginTop: 8 },
   disabled: { opacity: 0.6 },
   buttonText: { color: "#fff", fontWeight: "800" },
   link: { color: navy, fontWeight: "700", textAlign: "center", padding: 8 },
   back: { color: "#64748b", textAlign: "center", padding: 8 },
-  foot: { color: "#8290a3", fontSize: 11, textAlign: "center", marginTop: 18 },
+  foot: { color: "#8B877D", fontSize: 11, textAlign: "center", marginTop: 18 },
 });
