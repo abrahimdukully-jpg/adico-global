@@ -28,13 +28,13 @@ export default function RetailerScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 22, gap: 17 },
-  eyebrow: { color: "#c52d35", fontWeight: "800", fontSize: 11, letterSpacing: 1.1, marginTop: 8 },
-  title: { color: "#142744", fontSize: 30, lineHeight: 36, fontWeight: "800" },
-  copy: { color: "#526176", fontSize: 15, lineHeight: 24 },
-  panel: { backgroundColor: "#fff", padding: 18, borderRadius: 14, gap: 14, borderWidth: 1, borderColor: "#e4e9f0" },
-  panelTitle: { color: "#142744", fontWeight: "800", fontSize: 17 },
-  item: { color: "#526176", lineHeight: 22 },
-  note: { color: "#6b7280", fontSize: 12, lineHeight: 19 },
-  button: { backgroundColor: "#c52d35", color: "#fff", padding: 16, borderRadius: 12, textAlign: "center", fontWeight: "800", overflow: "hidden" }
+  page: { padding: 22, gap: 17, backgroundColor: "#F7F6F2" },
+  eyebrow: { color: "#C6A04A", fontWeight: "800", fontSize: 11, letterSpacing: 1.1, marginTop: 8 },
+  title: { color: "#343434", fontSize: 30, lineHeight: 36, fontWeight: "800" },
+  copy: { color: "#777773", fontSize: 15, lineHeight: 24 },
+  panel: { backgroundColor: "#fff", padding: 18, borderRadius: 14, gap: 14, borderWidth: 1, borderColor: "#DED9CC" },
+  panelTitle: { color: "#343434", fontWeight: "800", fontSize: 17 },
+  item: { color: "#777773", lineHeight: 22 },
+  note: { color: "#777773", fontSize: 12, lineHeight: 19 },
+  button: { backgroundColor: "#C6A04A", color: "#fff", padding: 16, borderRadius: 12, textAlign: "center", fontWeight: "800", overflow: "hidden" }
 });
