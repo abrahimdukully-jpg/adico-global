@@ -3,8 +3,8 @@ import { Link, router } from "expo-router";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
 
-const navy = "#343434";
-const red = "#C6A04A";
+const charcoal = "#343434";
+const gold = "#C6A04A";
 const redirectTo = "adicoglobal://auth/callback";
 
 export default function AuthScreen() {
@@ -29,8 +29,12 @@ export default function AuthScreen() {
       Alert.alert("Password too short", "Use at least 8 characters.");
       return;
     }
-    if (mode === "signup" && country.trim().length < 2) {\n      Alert.alert("Country required", "Enter the country where you plan to operate.");\n      return;\n    }\n    if (mode === "signup" && fullName.trim().length < 2) {
+    if (mode === "signup" && fullName.trim().length < 2) {
       Alert.alert("Name required", "Enter your full name.");
+      return;
+    }
+    if (mode === "signup" && country.trim().length < 2) {
+      Alert.alert("Country required", "Enter the country where you plan to operate.");
       return;
     }
     setBusy(true);
@@ -39,7 +43,10 @@ export default function AuthScreen() {
         const { error } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
-          options: { emailRedirectTo: redirectTo, data: { full_name: fullName.trim(), country_of_operation: country.trim() } },
+          options: {
+            emailRedirectTo: redirectTo,
+            data: { full_name: fullName.trim(), country_of_operation: country.trim() },
+          },
         });
         if (error) throw error;
         Alert.alert("Check your email", "We have requested an email confirmation. Open the verification link on this device to activate your ADICo Global account. Retailer access remains subject to ADICo approval.");
@@ -72,11 +79,8 @@ export default function AuthScreen() {
           <Text style={styles.label}>Full name</Text>
           <TextInput value={fullName} onChangeText={setFullName} placeholder="Your full name" autoCapitalize="words" style={styles.input} />
           <Text style={styles.label}>Country of operation</Text>
-          <View style={styles.countryRow}>
-            <Pressable onPress={() => setCountry("LR")} style={[styles.country, country === "LR" && styles.countryActive]}><Text style={[styles.countryText, country === "LR" && styles.countryTextActive]}>Liberia</Text></Pressable>
-            <Pressable onPress={() => setCountry("NO")} style={[styles.country, country === "NO" && styles.countryActive]}><Text style={[styles.countryText, country === "NO" && styles.countryTextActive]}>Norway</Text></Pressable>
-          </View>
-          <Text style={styles.note}>New registrations are retailer accounts by default. Submission does not mean retailer approval. Additional countries will be enabled as local operations become ready.</Text>
+          <TextInput value={country} onChangeText={setCountry} placeholder="Enter any country" autoCapitalize="words" style={styles.input} />
+          <Text style={styles.note}>Applications are welcome from all countries. Retailer approval, product availability, payments and fulfilment will be activated only where local legal and operational requirements are met.</Text>
         </>}
         <Text style={styles.label}>Email address</Text>
         <TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} style={styles.input} />
@@ -99,23 +103,18 @@ export default function AuthScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: "#F7F6F2" },
   page: { padding: 24, paddingTop: 30, paddingBottom: 48, gap: 12 },
-  brand: { width: 56, height: 56, borderRadius: 28, backgroundColor: navy, borderBottomWidth: 4, borderWidth: 2, borderColor: red, alignItems: "center", justifyContent: "center", marginBottom: 8 },
-  brandText: { color: "#fff", fontWeight: "900", fontSize: 23 },
-  eyebrow: { color: red, fontWeight: "800", fontSize: 11, letterSpacing: 1.1 },
-  title: { color: navy, fontSize: 30, fontWeight: "800" },
+  brand: { width: 56, height: 56, borderRadius: 28, backgroundColor: charcoal, borderWidth: 2, borderColor: gold, alignItems: "center", justifyContent: "center", marginBottom: 8 },
+  brandText: { color: gold, fontWeight: "900", fontSize: 23 },
+  eyebrow: { color: gold, fontWeight: "800", fontSize: 11, letterSpacing: 1.1 },
+  title: { color: charcoal, fontSize: 30, fontWeight: "800" },
   subtitle: { color: "#777773", lineHeight: 22, marginBottom: 8 },
-  label: { color: navy, fontWeight: "700", marginTop: 6 },
-  input: { backgroundColor: "#fff", borderColor: "#DED9CC", borderWidth: 1, borderRadius: 10, padding: 14, color: navy },
-  countryRow: { flexDirection: "row", gap: 10 },
-  country: { flex: 1, borderWidth: 1, borderColor: "#dbe2ec", backgroundColor: "#fff", borderRadius: 10, padding: 13, alignItems: "center" },
-  countryActive: { borderColor: navy, backgroundColor: "#EEECE5" },
-  countryText: { color: "#526176", fontWeight: "700" },
-  countryTextActive: { color: navy },
+  label: { color: charcoal, fontWeight: "700", marginTop: 6 },
+  input: { backgroundColor: "#fff", borderColor: "#DED9CC", borderWidth: 1, borderRadius: 10, padding: 14, color: charcoal },
   note: { color: "#777773", fontSize: 12, lineHeight: 18 },
-  button: { backgroundColor: red, borderRadius: 11, padding: 16, alignItems: "center", marginTop: 8 },
+  button: { backgroundColor: gold, borderRadius: 11, padding: 16, alignItems: "center", marginTop: 8 },
   disabled: { opacity: 0.6 },
   buttonText: { color: "#fff", fontWeight: "800" },
-  link: { color: navy, fontWeight: "700", textAlign: "center", padding: 8 },
+  link: { color: charcoal, fontWeight: "700", textAlign: "center", padding: 8 },
   back: { color: "#64748b", textAlign: "center", padding: 8 },
   foot: { color: "#8B877D", fontSize: 11, textAlign: "center", marginTop: 18 },
 });
