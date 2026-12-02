@@ -23,8 +23,8 @@ Cross-platform Android and iOS app foundation built with Expo SDK 58, Expo Route
 
 - Configure Supabase Auth redirect/deep links and secure session storage.
 - Review RLS policies for every mobile-readable and mobile-writable table.
-- Expand country readiness and retailer onboarding beyond the current Liberia/Norway-only database constraints, using an explicit market approval process.
-- Confirm the authoritative commission base and ADICo margin policy before implementing commission calculations. Existing project documents and current business instructions need reconciliation.
+- Accept retailer interest from businesses in all countries; keep commercial activation, product availability, payments and fulfilment behind a country-by-country legal, tax and operational approval process.
+- Confirm the authoritative commission base and ADICo margin policy before implementing commission calculations. Do not calculate commissions until the approved 10% basis is implemented consistently.
 - Add app icon, splash artwork, privacy disclosures, support contacts and store metadata.
 - Complete device testing, accessibility, security review and country-specific compliance checks.
 - Configure EAS Build and submit to Google Play and Apple App Store.
