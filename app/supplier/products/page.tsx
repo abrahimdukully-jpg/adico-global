@@ -7,7 +7,7 @@ export default async function SupplierProductsPage() {
   if (!user) return <main className="admin-page"><h1>Supplier sign-in required</h1><Link href="/sign-in">Log in</Link></main>;
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
   if (profile?.role !== "supplier") return <main className="admin-page"><h1>Supplier access restricted</h1><p>This workspace is for authorised supplier accounts.</p></main>;
-  const { data: submissions } = await supabase.from("supplier_product_submissions").select("id,name,sku,category,status,admin_notes,created_at").eq("supplier_user_id", user.id).order("created_at", { ascending: false });
+  const { data: submissions } = await supabase.from("supplier_product_submissions").select("id,name,sku,category,wholesale_price,suggested_currency,status,admin_notes,created_at").eq("supplier_user_id", user.id).order("created_at", { ascending: false });
   return <main className="admin-page">
     <Link href="/">← ADICo Global</Link><p className="eyebrow">Supplier workspace</p><h1>Submit products for ADICo review</h1>
     <p>Product information and photographs are private. Only your supplier account and authorised ADICo administrators can view your submissions. Nothing is listed for sale until ADICo approves it and completes pricing and compliance checks.</p>
@@ -25,7 +25,7 @@ export default async function SupplierProductsPage() {
       </form>
     </section>
     <section className="inventory-panel"><h2>Your submissions</h2>
-      {!submissions?.length ? <p>You have not submitted any products yet.</p> : <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Wholesale price</th><th>Status</th><th>Administrator feedback</th><th>Submitted</th></tr></thead><tbody>{submissions.map(s=><tr key={s.id}><td>{s.name}</td><td>{s.sku}</td><td>{s.category}</td><td>{s.status.replaceAll("_"," ")}</td><td>{s.admin_notes||"—"}</td><td>{new Date(s.created_at).toLocaleDateString()}</td></tr>)}</tbody></table></div>}
+      {!submissions?.length ? <p>You have not submitted any products yet.</p> : <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Wholesale price</th><th>Status</th><th>Administrator feedback</th><th>Submitted</th></tr></thead><tbody>{submissions.map(s=><tr key={s.id}><td>{s.name}</td><td>{s.sku}</td><td>{s.category}</td><td>{s.wholesale_price} {s.suggested_currency}</td><td>{s.status.replaceAll("_"," ")}</td><td>{s.admin_notes||"—"}</td><td>{new Date(s.created_at).toLocaleDateString()}</td></tr>)}</tbody></table></div>}
     </section>
   </main>;
 }
