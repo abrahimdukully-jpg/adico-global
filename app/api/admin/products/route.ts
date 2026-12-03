@@ -11,15 +11,26 @@ export async function POST(request:Request) {
   if(roleError||role!=="admin") return NextResponse.json({error:"Administrator access required."},{status:403});
   const form=await request.formData();
 
-  if(String(form.get("action")??"")==="set_market") {
+  const action=String(form.get("action")??"");
+  if(action==="set_market"||action==="update_image") {
     const productId=String(form.get("product_id")??"");
-    const countryCode=String(form.get("country_code")??"").trim().toUpperCase();
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(productId)||!validCountry(countryCode)) {
-      return NextResponse.json({error:"Enter a valid product and two-letter country code."},{status:400});
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(productId)) {
+      return NextResponse.json({error:"Enter a valid product."},{status:400});
     }
-    const {error}=await supabase.from("products").update({available_countries:[countryCode],updated_at:new Date().toISOString()}).eq("id",productId);
-    if(error) return NextResponse.json({error:"Could not assign the product's local market."},{status:400});
-    return NextResponse.redirect(new URL("/admin/products?market_updated=1",request.url),303);
+    if(action==="set_market") {
+      const countryCode=String(form.get("country_code")??"").trim().toUpperCase();
+      if(!validCountry(countryCode)) return NextResponse.json({error:"Enter a valid two-letter country code."},{status:400});
+      const {error}=await supabase.from("products").update({available_countries:[countryCode],updated_at:new Date().toISOString()}).eq("id",productId);
+      if(error) return NextResponse.json({error:"Could not assign the product's local market."},{status:400});
+      return NextResponse.redirect(new URL("/admin/products?market_updated=1",request.url),303);
+    }
+    const imageUrl=String(form.get("image_url")??"").trim();
+    if(!imageUrl||imageUrl.length>1000||!/^https:\/\//i.test(imageUrl)) {
+      return NextResponse.json({error:"Select a valid stored product photograph before saving."},{status:400});
+    }
+    const {error}=await supabase.from("products").update({image_url:imageUrl,updated_at:new Date().toISOString()}).eq("id",productId);
+    if(error) return NextResponse.json({error:"Could not attach the photograph to this product."},{status:400});
+    return NextResponse.redirect(new URL("/admin/products?image_updated=1",request.url),303);
   }
 
   const sku=String(form.get("sku")??"").trim();
