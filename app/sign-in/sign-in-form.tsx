@@ -27,7 +27,9 @@ export default function SignInForm() {
       if (role === "admin") {
         router.replace("/admin/inventory");
       } else if (role === "retailer") {
-        router.replace("/retailer/sales");
+        const { data: currentUser } = await supabase.auth.getUser();
+        const { data: supplierApplication } = await supabase.from("supplier_applications").select("id").eq("user_id", currentUser.user?.id ?? "").maybeSingle();
+        router.replace(supplierApplication ? "/supplier/application" : "/retailer/sales");
       } else if (role === "regional_rep") {
         router.replace("/regional");
       } else if (role === "supplier") {
