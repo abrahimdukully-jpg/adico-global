@@ -10,7 +10,7 @@ export default async function SupplierProductsPage() {
   const { data: submissions } = await supabase.from("supplier_product_submissions").select("id,name,sku,category,wholesale_price,suggested_currency,status,admin_notes,created_at").eq("supplier_user_id", user.id).order("created_at", { ascending: false });
   return <main className="admin-page">
     <Link href="/">← ADICo Global</Link><p className="eyebrow">Supplier workspace</p><h1>Submit products for ADICo review</h1>
-    <p>Product information and photographs are private. Only your supplier account and authorised ADICo administrators can view your submissions. Nothing is listed for sale until ADICo approves it and completes pricing and compliance checks.</p>
+    <p>Product information and photographs are private. Only your supplier account and authorised ADICo administrators can view your submissions. ADICo confirms the countries where each product will be offered before publication.</p>
     <section className="inventory-panel"><h2>New product submission</h2>
       <form action="/api/supplier/products" method="post" encType="multipart/form-data" className="inventory-form">
         <label>Product name<input name="name" required maxLength={160}/></label>
@@ -18,6 +18,7 @@ export default async function SupplierProductsPage() {
         <label>Category<input name="category" required maxLength={80} placeholder="Food, household, electronics…"/></label>
         <label>Suggested currency<select name="suggested_currency"><option>USD</option><option>LRD</option><option>NOK</option><option>EUR</option><option>GBP</option></select></label>
         <label>Wholesale price (required)<input name="wholesale_price" type="number" min="0" step="0.01" required/></label>
+        <label className="wide">Suggested countries where this product can be sold<input name="available_countries" placeholder="Liberia, Norway" maxLength={500}/><small>Enter country names separated by commas. ADICo will verify and approve the final sales markets.</small></label>
         <label>Product photograph<input name="image" type="file" accept="image/jpeg,image/png,image/webp"/></label>
         <label className="wide">Product description<textarea name="description" rows={4} maxLength={3000}/></label>
         <label className="wide">Specifications / ingredients / size / packaging<textarea name="specifications" rows={4} maxLength={4000}/></label>
