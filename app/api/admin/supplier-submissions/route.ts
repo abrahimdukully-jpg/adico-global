@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       sku:submission.sku,name:submission.name,category:submission.category,category_id:categoryRow.id,
       slug,description:[submission.description,submission.specifications].filter(Boolean).join("\n\n")||null,
       image_url:imageUrl,currency:submission.suggested_currency,currency_code:submission.suggested_currency,
-      retail_price:0,wholesale_cost:submission.wholesale_price,active:false,is_active:false
+      retail_price:Math.round(Number(submission.wholesale_price)*1.4*100)/100,wholesale_cost:submission.wholesale_price,active:false,is_active:false
     });
     if (productError) return NextResponse.json({error:"Could not add the approved product to the inactive catalogue."},{status:400});
   }
