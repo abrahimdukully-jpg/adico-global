@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const rawPrice = String(form.get("wholesale_price") ?? "").trim();
   const price = rawPrice ? Number(rawPrice) : NaN;
   const file = form.get("image");
-  if (name.length < 2 || name.length > 160 || !sku || sku.length > 64 || category.length < 2 || category.length > 80 || description.length > 3000 || specifications.length > 4000 || !["USD","LRD","NOK","EUR","GBP"].includes(currency) || (!Number.isFinite(price) || price < 0)) {
+  if (name.length < 2 || name.length > 160 || !sku || sku.length > 64 || category.length < 2 || category.length > 80 || description.length > 3000 || specifications.length > 4000 || !["USD","LRD","NOK","EUR","GBP"].includes(currency) || (!Number.isFinite(price) || price <= 0)) {
     return NextResponse.json({ error: "Please check the product information." }, { status: 400 });
   }
   let imagePath: string | null = null;
