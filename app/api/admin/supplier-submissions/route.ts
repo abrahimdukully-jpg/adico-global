@@ -34,6 +34,11 @@ export async function POST(request: Request) {
       retail_price:Math.round(Number(submission.wholesale_price)*1.4*100)/100,wholesale_cost:submission.wholesale_price,active:false,is_active:false
     });
     if (productError) return NextResponse.json({error:"Could not add the approved product to the inactive catalogue."},{status:400});
+    const { data: createdProduct } = await supabase.from("products").select("id").eq("sku",submission.sku).single();
+    if (!createdProduct) return NextResponse.json({error:"Product was created but its retail price could not be linked."},{status:500});
+    const calculatedRetailPrice = Math.round(Number(submission.wholesale_price) * 1.4 * 100) / 100;
+    const { error: priceError } = await supabase.from("product_retail_prices").insert({product_id:createdProduct.id,retail_price:calculatedRetailPrice,currency_code:submission.suggested_currency});
+    if (priceError) return NextResponse.json({error:"Product was created but the protected retail price could not be saved. Please contact ADICo support."},{status:500});
   }
   const status = action === "approve" ? "approved" : action === "reject" ? "rejected" : action === "changes" ? "changes_requested" : "under_review";
   const { error: updateError } = await supabase.from("supplier_product_submissions").update({status,admin_notes:notes||null,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);
