@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 const categories=["Household goods & kitchenware","Cleaning & hygiene","Solar & backup power","Agricultural tools & equipment","Personal care","Building materials & hardware","Consumer electronics","Other"];
 const models=["Consignment supply","Wholesale credit","Deferred payment","Conventional wholesale","Strategic distribution","Exclusive distribution discussion"];
