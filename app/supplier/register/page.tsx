@@ -11,7 +11,7 @@ export default function SupplierRegisterPage(){
  const f=new FormData(e.currentTarget);const email=String(f.get("email")??"").trim().toLowerCase();const password=String(f.get("password")??"");const full_name=String(f.get("contact_name")??"").trim();const company=String(f.get("company_name")??"").trim();const country=String(f.get("country_code")??"");const type=String(f.get("supplier_type")??"");
  try{
   const supabase=createClient();
-  const {data,error:signupError}=await supabase.auth.signUp({email,password,options:{data:{full_name,account_type:"supplier",supplier_company_name:company,supplier_country_code:country,supplier_type:type,supplier_phone:String(f.get("phone")??"").trim(),supplier_website:String(f.get("website")??"").trim()}}});
+  const {data,error:signupError}=await supabase.auth.signUp({email,password,options:{data:{full_name,account_type:"supplier",supplier_company_name:company,supplier_country_code:country,supplier_type:type,supplier_phone:String(f.get("phone")??"").trim(),supplier_website:String(f.get("website")??"").trim(),supplier_consent:"true"}}});
   if(signupError)throw signupError;
   if(data.session){setNotice("Your supplier application has been received. ADICo will verify your company and country before activating supplier access.");router.push("/supplier/application");router.refresh();}
   else setNotice("Your account has been created. Check your email to confirm your address, then log in. Your supplier application is awaiting ADICo review. You can check its status after signing in.");
