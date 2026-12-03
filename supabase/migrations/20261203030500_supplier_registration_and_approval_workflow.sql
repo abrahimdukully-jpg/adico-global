@@ -10,6 +10,8 @@ create table if not exists public.supplier_applications (
   contact_name text not null check (char_length(trim(contact_name)) between 2 and 120),
   email text,
   phone text,
+  consent_to_contact boolean not null default false,
+  consented_at timestamptz,
   website text,
   status text not null default 'pending' check (status in ('pending','under_review','approved','rejected')),
   admin_notes text,
@@ -40,13 +42,13 @@ begin
   if v_country !~ '^[A-Z]{2}$' or char_length(v_company) < 2 or char_length(v_company) > 180
      or char_length(v_contact) < 2 or char_length(v_contact) > 120
      or v_type not in ('manufacturer','wholesaler','distributor','trading_company','other')
-     or (v_website <> '' and v_website !~* '^https?://') then
+     or (v_website <> '' and v_website !~* '^https?://') or v_meta->>'supplier_consent' <> 'true' then
     raise exception 'Supplier registration details are invalid';
   end if;
-  insert into public.supplier_applications(user_id,company_name,country_code,supplier_type,contact_name,email,phone,website)
+  insert into public.supplier_applications(user_id,company_name,country_code,supplier_type,contact_name,email,phone,website,consent_to_contact,consented_at)
   values (new.id,v_company,v_country,v_type,v_contact,lower(new.email),
     nullif(left(trim(coalesce(v_meta->>'supplier_phone','')),60),''),
-    nullif(left(v_website,300),'')) on conflict (user_id) do nothing;
+    nullif(left(v_website,300),''),true,now()) on conflict (user_id) do nothing;
   return new;
 end;
 $$;
