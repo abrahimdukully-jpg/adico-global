@@ -17,8 +17,9 @@ export async function POST(request: Request) {
   const currency = String(form.get("suggested_currency") ?? "USD");
   const rawPrice = String(form.get("wholesale_price") ?? "").trim();
   const price = rawPrice ? Number(rawPrice) : NaN;
+  const availableCountries = [...new Set(String(form.get("available_countries") ?? "").split(",").map(c => c.trim()).filter(Boolean))];
   const file = form.get("image");
-  if (name.length < 2 || name.length > 160 || !sku || sku.length > 64 || category.length < 2 || category.length > 80 || description.length > 3000 || specifications.length > 4000 || !["USD","LRD","NOK","EUR","GBP"].includes(currency) || (!Number.isFinite(price) || price < 0)) {
+  if (name.length < 2 || name.length > 160 || !sku || sku.length > 64 || category.length < 2 || category.length > 80 || description.length > 3000 || specifications.length > 4000 || !["USD","LRD","NOK","EUR","GBP"].includes(currency) || (!Number.isFinite(price) || price < 0) || availableCountries.length > 100 || availableCountries.some(c => c.length > 80)) {
     return NextResponse.json({ error: "Please check the product information." }, { status: 400 });
   }
   let imagePath: string | null = null;
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
   const { error } = await supabase.from("supplier_product_submissions").insert({
     supplier_user_id: user.id, name, sku, category, description: description || null,
     specifications: specifications || null, image_path: imagePath, suggested_currency: currency,
-    wholesale_price: price, supplier_reference_price: price, status: "submitted"
+    wholesale_price: price, supplier_reference_price: price, suggested_available_countries: availableCountries, status: "submitted"
   });
   if (error) {
     if (imagePath) await supabase.storage.from("supplier-submissions").remove([imagePath]);
