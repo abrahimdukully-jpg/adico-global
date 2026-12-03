@@ -86,7 +86,7 @@ export default async function CataloguePage() {
                         <h3>{product.name}</h3>
                         {product.description ? <p>{product.description}</p> : null}
                         <p><strong>Local market:</strong> {countries.length ? countries.join(", ") : "Not assigned"}</p>
-                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={user ? "/retailer-interest" : "/sign-in"}>{user ? "Price available to approved retailers →" : "Sign in to view price →"}</Link>}
+                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : isAdmin ? <span className="catalogue-product-price">Retail price not configured — update product pricing in Admin</span> : <Link className="catalogue-product-price" href={user ? "/retailer-interest" : "/sign-in"}>{user ? "Price available to approved retailers →" : "Sign in to view price →"}</Link>}
                       </div>
                     </article>
                   );
