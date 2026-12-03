@@ -16,9 +16,13 @@ export default async function CataloguePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   let canViewPrices = false;
+  let localCountryCode: string | null = null;
+  let isAdmin = false;
   if (user) {
-    const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-    if (profile?.role === "admin" || profile?.role === "regional_rep" || profile?.role === "customer") canViewPrices = true;
+    const { data: profile } = await supabase.from("profiles").select("role,country_code").eq("id", user.id).maybeSingle();
+    isAdmin = profile?.role === "admin";
+    localCountryCode = profile?.country_code?.toUpperCase() ?? null;
+    if (isAdmin || profile?.role === "regional_rep" || profile?.role === "customer") canViewPrices = true;
     if (profile?.role === "retailer") {
       const { data: approved } = await supabase.from("retailer_applications").select("id").eq("user_id", user.id).eq("status", "approved").maybeSingle();
       canViewPrices = Boolean(approved);
@@ -32,13 +36,19 @@ export default async function CataloguePage() {
     .order("category", { ascending: true })
     .order("name", { ascending: true });
 
-  const products = (data ?? []) as Product[];
+  const allProducts = (data ?? []) as Product[];
+  // Retailers and customers see only products supplied into their registered local market.
+  // Administrators retain a cross-country oversight view.
+  const products = isAdmin ? allProducts : localCountryCode
+    ? allProducts.filter(p => (p.available_countries ?? []).includes(localCountryCode!))
+    : [];
   const priceMap = new Map<string, {retail_price:number|string;currency_code:string}>();
   if (canViewPrices && products.length) {
     const { data: prices } = await supabase.from("product_retail_prices").select("product_id,retail_price,currency_code").in("product_id", products.map(p=>p.id));
     for (const p of prices ?? []) priceMap.set(p.product_id,{retail_price:p.retail_price,currency_code:p.currency_code});
   }
   const categories = Array.from(new Set(products.map((product) => product.category || "Other products")));
+  const countryName = localCountryCode ? new Intl.DisplayNames(["en"], { type: "region" }).of(localCountryCode) : null;
 
   return (
     <main className="catalogue-page">
@@ -47,18 +57,18 @@ export default async function CataloguePage() {
         <span>ADICo GLOBAL PRODUCT CATALOGUE</span>
       </header>
       <section className="catalogue-intro">
-        <p className="eyebrow">ADICo Global · Product catalogue</p>
-        <h1>Everyday products.<br />A connected marketplace.</h1>
-        <p>Explore products listed for sale in the countries shown on each product listing. Contact our sales team to confirm local stock, delivery and ordering information.</p>
+        <p className="eyebrow">ADICo Global · Local marketplace</p>
+        <h1>Local suppliers.<br />Stronger local businesses.</h1>
+        <p>{isAdmin ? "Review local product markets across the ADICo network." : countryName ? `Products supplied by local businesses and offered for sale in ${countryName}.` : "Sign in with an ADICo account registered to your country to see products available in your local market."}</p>
         <p className="catalogue-status">Retail prices are available to signed-in, authorised ADICo account holders. Please log in to view prices.</p>
         <Link className="primary" href="/sales-enquiry">Contact our sales team</Link>
       </section>
       {error ? (
         <section className="catalogue-note" role="status"><h2>Catalogue temporarily unavailable</h2><p>We are refreshing the product catalogue. Please check again shortly.</p></section>
       ) : products.length === 0 ? (
-        <section className="catalogue-note"><h2>Product listings are being prepared</h2><p>ADICo is confirming product images and specifications before displaying listings.</p></section>
+        <section className="catalogue-note"><h2>{localCountryCode ? "No local products listed yet" : "Local market not identified"}</h2><p>{localCountryCode ? "ADICo is onboarding local suppliers and retailers in your country. Please check again as the local catalogue grows." : "Your account must have a verified country before ADICo can show the correct local product catalogue."}</p></section>
       ) : (
-        <section className="catalogue-products" aria-label="Available catalogue products">
+        <section className="catalogue-products" aria-label="Local market products">
           {categories.map((category) => (
             <section className="catalogue-product-group" key={category}>
               <h2>{category}</h2>
@@ -66,7 +76,7 @@ export default async function CataloguePage() {
                 {products.filter((product) => (product.category || "Other products") === category).map((product) => {
                   const privatePrice = priceMap.get(product.id);
                   const price = canViewPrices && privatePrice ? new Intl.NumberFormat("en-US",{style:"currency",currency:privatePrice.currency_code||"USD"}).format(Number(privatePrice.retail_price)) : null;
-                  const countries = (product.available_countries ?? []).filter(Boolean);
+                  const countries = (product.available_countries ?? []).map(code => new Intl.DisplayNames(["en"],{type:"region"}).of(code) || code);
                   return (
                     <article className="catalogue-product-card" key={product.id}>
                       <div className="catalogue-product-image">
@@ -75,7 +85,7 @@ export default async function CataloguePage() {
                       <div className="catalogue-product-copy">
                         <h3>{product.name}</h3>
                         {product.description ? <p>{product.description}</p> : null}
-                        <p><strong>Available for sale in:</strong> {countries.length ? countries.join(", ") : "Availability to be confirmed"}</p>
+                        <p><strong>Local market:</strong> {countries.length ? countries.join(", ") : "Not assigned"}</p>
                         {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={user ? `/sales-enquiry?product=${encodeURIComponent(product.name)}` : "/sign-in"}>{user ? "Contact Sales for Price →" : "Log in to view price →"}</Link>}
                       </div>
                     </article>
@@ -87,8 +97,8 @@ export default async function CataloguePage() {
         </section>
       )}
       <section className="catalogue-note">
-        <h2>Ordering information</h2>
-        <p>Countries shown on each listing indicate the markets where ADICo offers that product for sale. Actual stock, delivery coverage and order acceptance are confirmed by the local sales team. Retail prices are visible after sign-in to authorised ADICo accounts.</p>
+        <h2>ADICo local supply model</h2>
+        <p>Suppliers serve retailers only in their verified home country. ADICo connects local suppliers with local retailers and coordinates product approval, pricing, orders and fulfilment. Cross-border supplier selling is not permitted.</p>
         <Link href="/sales-enquiry">Ask our sales team about a product →</Link>
         <p><Link href="/retailer-interest">Interested in becoming an ADICo retailer? Enquire here →</Link></p>
       </section>
