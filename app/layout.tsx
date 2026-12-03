@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AuthStatus from "./auth-status";
 
 export const metadata: Metadata = {
   title: "ADICo Global | Connecting People. Creating Opportunities.",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><AuthStatus />{children}</body></html>;
 }
