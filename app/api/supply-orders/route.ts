@@ -23,6 +23,7 @@ export async function POST(request:Request){
   result=await supabase.rpc("regional_update_supply_order",{p_order_id:id,p_action:step,p_reference:String(form.get("reference")??"")});
  }else return NextResponse.json({error:"Unknown order action."},{status:400});
  if(result?.error){console.error("Supply order action failed",action,result.error.code);return NextResponse.json({error:result.error.message||"The order action could not be completed."},{status:400});}
- const destination=action==="place"?"/retailer/orders":action==="supplier"?"/supplier/fulfilment":action==="review"||action==="regional"?"/regional/orders":"/";
+ const {data:role}=await supabase.rpc("current_role");
+ const destination=action==="place"?"/retailer/orders":action==="supplier"?"/supplier/fulfilment":action==="review"?(role==="admin"?"/admin/inventory":"/regional/orders"):action==="regional"?"/regional/orders":"/";
  return NextResponse.redirect(new URL(destination,request.url),303);
 }
