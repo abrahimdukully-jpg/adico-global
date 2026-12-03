@@ -17,7 +17,7 @@ export default async function SupplierProductsPage() {
         <label>Supplier SKU / product code<input name="sku" required maxLength={64}/></label>
         <label>Category<input name="category" required maxLength={80} placeholder="Food, household, electronics…"/></label>
         <label>Suggested currency<select name="suggested_currency"><option>USD</option><option>LRD</option><option>NOK</option><option>EUR</option><option>GBP</option></select></label>
-        <label>Reference price (optional)<input name="supplier_reference_price" type="number" min="0" step="0.01"/></label>
+        <label>Wholesale price (required)<input name="wholesale_price" type="number" min="0" step="0.01" required/></label>
         <label>Product photograph<input name="image" type="file" accept="image/jpeg,image/png,image/webp"/></label>
         <label className="wide">Product description<textarea name="description" rows={4} maxLength={3000}/></label>
         <label className="wide">Specifications / ingredients / size / packaging<textarea name="specifications" rows={4} maxLength={4000}/></label>
@@ -25,7 +25,7 @@ export default async function SupplierProductsPage() {
       </form>
     </section>
     <section className="inventory-panel"><h2>Your submissions</h2>
-      {!submissions?.length ? <p>You have not submitted any products yet.</p> : <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Status</th><th>Administrator feedback</th><th>Submitted</th></tr></thead><tbody>{submissions.map(s=><tr key={s.id}><td>{s.name}</td><td>{s.sku}</td><td>{s.category}</td><td>{s.status.replaceAll("_"," ")}</td><td>{s.admin_notes||"—"}</td><td>{new Date(s.created_at).toLocaleDateString()}</td></tr>)}</tbody></table></div>}
+      {!submissions?.length ? <p>You have not submitted any products yet.</p> : <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Wholesale price</th><th>Status</th><th>Administrator feedback</th><th>Submitted</th></tr></thead><tbody>{submissions.map(s=><tr key={s.id}><td>{s.name}</td><td>{s.sku}</td><td>{s.category}</td><td>{s.status.replaceAll("_"," ")}</td><td>{s.admin_notes||"—"}</td><td>{new Date(s.created_at).toLocaleDateString()}</td></tr>)}</tbody></table></div>}
     </section>
   </main>;
 }
