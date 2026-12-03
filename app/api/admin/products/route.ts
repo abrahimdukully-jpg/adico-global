@@ -29,12 +29,12 @@ export async function POST(request:Request) {
   const countryCode=String(form.get("country_code")??"").trim().toUpperCase();
   const wholesaleCost=Number(form.get("wholesale_cost"));
   const price=Number(form.get("retail_price"));
-  const minimumRetailPrice=Math.round(wholesaleCost*1.30*100)/100;
+  const minimumRetailPrice=Math.round(wholesaleCost*1.40*100)/100;
   const image=String(form.get("image_url")??"").trim();
   const description=String(form.get("description")??"").trim();
   const active=form.get("is_active")==="true";
   if(!sku||sku.length>64||!name||name.length>160||!category||category.length>80||!["USD","LRD","NOK"].includes(currency)||!validCountry(countryCode)||!Number.isFinite(wholesaleCost)||wholesaleCost<=0||!Number.isFinite(price)||price<minimumRetailPrice||image.length>1000||description.length>2000) {
-    return NextResponse.json({error:"Please check the product details, including its two-letter local market country code. Retail price must be at least 130% of wholesale cost (30% markup).",minimumRetailPrice:Number.isFinite(minimumRetailPrice)?minimumRetailPrice:null},{status:400});
+    return NextResponse.json({error:"Please check the product details, including its two-letter local market country code. Retail price must be at least 140% of wholesale cost (40% markup).",minimumRetailPrice:Number.isFinite(minimumRetailPrice)?minimumRetailPrice:null},{status:400});
   }
   const categorySlug=slugify(category);
   const {data:categoryRow,error:categoryError}=await supabase.from("product_categories").upsert({name:category,slug:categorySlug,is_active:true},{onConflict:"name"}).select("id").single();
