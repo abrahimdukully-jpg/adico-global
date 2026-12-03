@@ -12,14 +12,15 @@ export async function POST(request: Request) {
   const id = String(form.get("submission_id")??"");
   const action = String(form.get("action")??"");
   const notes = String(form.get("admin_notes")??"").trim().slice(0,2000);
-  const availableCountries = [...new Set(String(form.get("available_countries")??"").split(",").map(c=>c.trim()).filter(Boolean))];
   if (!id || !["review","changes","reject","approve"].includes(action)) return NextResponse.json({error:"Invalid review action."},{status:400});
-  if (availableCountries.length > 100 || availableCountries.some(c=>c.length > 80)) return NextResponse.json({error:"Please enter valid country names."},{status:400});
   const { data: submission, error: readError } = await supabase.from("supplier_product_submissions").select("*").eq("id",id).maybeSingle();
   if (readError || !submission) return NextResponse.json({error:"Submission not found."},{status:404});
   if (submission.status === "approved" || submission.status === "rejected") return NextResponse.json({error:"This submission has already been finalised."},{status:409});
   if (action === "approve") {
-    if (availableCountries.length === 0) return NextResponse.json({error:"Specify at least one country where this product will be available for sale before approval."},{status:400});
+    const supplierCountry = String(submission.supplier_country_code ?? "").trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(supplierCountry)) return NextResponse.json({error:"Supplier country is not verified. Update the supplier profile before approval."},{status:400});
+    const { data: supplierProfile } = await supabase.from("profiles").select("role,country_code").eq("id",submission.supplier_user_id).maybeSingle();
+    if (supplierProfile?.role !== "supplier" || String(supplierProfile.country_code ?? "").toUpperCase() !== supplierCountry) return NextResponse.json({error:"Supplier country no longer matches the submission. ADICo must resolve this before approval."},{status:409});
     const { data: existing } = await supabase.from("products").select("id").eq("sku",submission.sku).maybeSingle();
     if (existing) return NextResponse.json({error:"That SKU already exists in the product catalogue. Resolve the duplicate before approval."},{status:409});
     let imageUrl: string | null = null;
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
       sku:submission.sku,name:submission.name,category:submission.category,category_id:categoryRow.id,
       slug,description:[submission.description,submission.specifications].filter(Boolean).join("\n\n")||null,
       image_url:imageUrl,currency:submission.suggested_currency,currency_code:submission.suggested_currency,
-      available_countries:availableCountries,retail_price:Math.round(Number(submission.wholesale_price)*1.4*100)/100,wholesale_cost:submission.wholesale_price,active:false,is_active:false
+      available_countries:[supplierCountry],retail_price:Math.round(Number(submission.wholesale_price)*1.4*100)/100,wholesale_cost:submission.wholesale_price,active:false,is_active:false
     });
     if (productError) return NextResponse.json({error:"Could not create the approved product record."},{status:400});
     const { data: createdProduct } = await supabase.from("products").select("id").eq("sku",submission.sku).single();
