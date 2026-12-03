@@ -8,12 +8,11 @@ type Product = {
   description: string | null;
   category: string | null;
   image_url: string | null;
-  retail_price: number | string | null;
   currency_code: string | null;
 };
 
 function formatPrice(product: Product) {
-  const price = Number(product.retail_price ?? 0);
+  const price = Number((product as Product & { retail_price?: number | string | null }).retail_price ?? 0);
   if (!Number.isFinite(price) || price <= 0) return null;
   const currency = product.currency_code || "USD";
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(price);
@@ -34,13 +33,18 @@ export default async function CataloguePage() {
 
   const { data, error } = await supabase
     .from("products")
-    .select("id,name,description,category,image_url,retail_price,currency_code")
+    .select("id,name,description,category,image_url,currency_code")
     .eq("is_active", true)
     .not("image_url", "is", null)
     .order("category", { ascending: true })
     .order("name", { ascending: true });
 
   const products = (data ?? []) as Product[];
+  const priceMap = new Map<string, {retail_price:number|string;currency_code:string}>();
+  if (canViewPrices && products.length) {
+    const { data: prices } = await supabase.from("product_retail_prices").select("product_id,retail_price,currency_code").in("product_id", products.map(p=>p.id));
+    for (const p of prices ?? []) priceMap.set(p.product_id,{retail_price:p.retail_price,currency_code:p.currency_code});
+  }
   const categories = Array.from(new Set(products.map((product) => product.category || "Other products")));
 
   return (
@@ -75,7 +79,8 @@ export default async function CataloguePage() {
               <h2>{category}</h2>
               <div className="catalogue-product-grid">
                 {products.filter((product) => (product.category || "Other products") === category).map((product) => {
-                  const price = formatPrice(product);
+                  const privatePrice = priceMap.get(product.id);
+                  const price = canViewPrices && privatePrice ? new Intl.NumberFormat("en-US",{style:"currency",currency:privatePrice.currency_code||"USD"}).format(Number(privatePrice.retail_price)) : null;
                   return (
                     <article className="catalogue-product-card" key={product.id}>
                       <div className="catalogue-product-image">
