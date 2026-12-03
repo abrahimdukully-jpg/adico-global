@@ -12,14 +12,14 @@ export default async function AdminProductsPage() {
   const {data,error}=await supabase.from("products").select("id,sku,name,category,currency_code,retail_price,wholesale_cost,is_active,slug,available_countries").order("created_at",{ascending:false});
   const products=(data??[]) as Product[];
   return <main className="admin-page"><Link href="/">← ADICo Global</Link><p className="eyebrow">Central administration</p><h1>Product catalogue</h1><nav className="admin-nav"><Link href="/admin/inventory">Inventory & consignments</Link><Link href="/admin/retailer-interest">Retailer enquiries</Link></nav><p>Create and maintain ADICo products. Every product must be assigned to one approved local market before inventory can be received or allocated.</p>
-  <section className="admin-product-form"><h2>Add a product</h2><p>Pricing policy: enter the confidential wholesale cost and set a retail price of at least 130% of that cost (30% markup). Supplier costs are for internal use only and are never shown in the public catalogue. Retailer commission is 10% of the final selling price on eligible completed sales.</p><form action="/api/admin/products" method="post">
+  <section className="admin-product-form"><h2>Add a product</h2><p>Pricing policy: enter the confidential wholesale cost and set a retail price of at least 140% of that cost (40% markup). Supplier costs are for internal use only and are never shown in the public catalogue. Retailer commission is 10% of the final selling price on eligible completed sales.</p><form action="/api/admin/products" method="post">
     <label>SKU<input name="sku" required maxLength={64}/></label>
     <label>Product name<input name="name" required maxLength={160}/></label>
     <label>Category<input name="category" required maxLength={80}/></label>
     <label>Local market country code<input name="country_code" required minLength={2} maxLength={2} pattern="[A-Za-z]{2}" placeholder="LR or NO"/><small>Use the supplier's ADICo-verified country code (ISO 3166-1 alpha-2).</small></label>
     <label>Currency<select name="currency_code" defaultValue="USD"><option>USD</option><option>LRD</option><option>NOK</option></select></label>
     <label>Wholesale cost (confidential)<input name="wholesale_cost" type="number" min="0.01" step="0.01" required/></label>
-    <label>Retail price (minimum 30% markup)<input name="retail_price" type="number" min="0.01" step="0.01" required/></label>
+    <label>Retail price (minimum 40% markup)<input name="retail_price" type="number" min="0.01" step="0.01" required/></label>
     <ProductImageUpload />
     <label>Description (optional)<textarea name="description" rows={3} maxLength={2000}/></label>
     <label className="admin-inline"><input name="is_active" type="checkbox" value="true"/> Publish in public catalogue</label>
