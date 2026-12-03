@@ -30,6 +30,8 @@ export default function SignInForm() {
         router.replace("/retailer/sales");
       } else if (role === "regional_rep") {
         router.replace("/regional");
+      } else if (role === "supplier") {
+        router.replace("/supplier/products");
       } else {
         await supabase.auth.signOut();
         throw new Error("This account does not have an active ADICo Global portal role. Please contact ADICo support.");
