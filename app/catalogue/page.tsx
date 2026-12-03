@@ -60,8 +60,8 @@ export default async function CataloguePage() {
         <p className="eyebrow">ADICo Global · Local marketplace</p>
         <h1>Local suppliers.<br />Stronger local businesses.</h1>
         <p>{isAdmin ? "Review local product markets across the ADICo network." : countryName ? `Products supplied by local businesses and offered for sale in ${countryName}.` : "Sign in with an ADICo account registered to your country to see products available in your local market."}</p>
-        <p className="catalogue-status">Retail prices are available to signed-in, authorised ADICo account holders. Please log in to view prices.</p>
-        <Link className="primary" href="/sales-enquiry">Contact our sales team</Link>
+        <p className="catalogue-status">Sign in to view product prices. Prices are shown only to account holders authorised for your local market.</p>
+        {!user ? <Link className="primary" href="/sign-in">Sign in to view prices</Link> : !canViewPrices ? <Link className="primary" href="/retailer-interest">Apply to become an ADICo retailer</Link> : null}
       </section>
       {error ? (
         <section className="catalogue-note" role="status"><h2>Catalogue temporarily unavailable</h2><p>We are refreshing the product catalogue. Please check again shortly.</p></section>
@@ -86,7 +86,7 @@ export default async function CataloguePage() {
                         <h3>{product.name}</h3>
                         {product.description ? <p>{product.description}</p> : null}
                         <p><strong>Local market:</strong> {countries.length ? countries.join(", ") : "Not assigned"}</p>
-                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={user ? `/sales-enquiry?product=${encodeURIComponent(product.name)}` : "/sign-in"}>{user ? "Contact Sales for Price →" : "Log in to view price →"}</Link>}
+                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={user ? "/retailer-interest" : "/sign-in"}>{user ? "Price available to approved retailers →" : "Sign in to view price →"}</Link>}
                       </div>
                     </article>
                   );
