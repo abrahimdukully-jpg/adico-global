@@ -21,6 +21,17 @@ function formatPrice(product: Product) {
 
 export default async function CataloguePage() {
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  let canViewPrices = false;
+  if (user) {
+    const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    if (profile?.role === "admin" || profile?.role === "regional_rep" || profile?.role === "customer") canViewPrices = true;
+    if (profile?.role === "retailer") {
+      const { data: approved } = await supabase.from("retailer_applications").select("id").eq("user_id", user.id).eq("status", "approved").maybeSingle();
+      canViewPrices = Boolean(approved);
+    }
+  }
+
   const { data, error } = await supabase
     .from("products")
     .select("id,name,description,category,image_url,retail_price,currency_code")
@@ -43,7 +54,7 @@ export default async function CataloguePage() {
         <p className="eyebrow">ADICo Global · Liberia collection</p>
         <h1>Everyday products.<br />A connected marketplace.</h1>
         <p>Explore products currently presented in the ADICo Global catalogue. Contact our sales team for current prices, availability and ordering information.</p>
-        <p className="catalogue-status">Prices are available upon enquiry. Our sales team will be pleased to assist.</p>
+        <p className="catalogue-status">Retail prices are available to signed-in, authorised ADICo account holders. Please log in to view prices.</p>
         <Link className="primary" href="/sales-enquiry">Contact our sales team</Link>
       </section>
 
@@ -75,7 +86,7 @@ export default async function CataloguePage() {
                       <div className="catalogue-product-copy">
                         <h3>{product.name}</h3>
                         {product.description ? <p>{product.description}</p> : null}
-                        {price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={`/sales-enquiry?product=${encodeURIComponent(product.name)}`}>Contact Sales for Price →</Link>}
+                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : <Link className="catalogue-product-price" href={user ? `/sales-enquiry?product=${encodeURIComponent(product.name)}` : "/sign-in"}>{user ? "Contact Sales for Price →" : "Log in to view price →"}</Link>}
                       </div>
                     </article>
                   );
@@ -88,7 +99,7 @@ export default async function CataloguePage() {
 
       <section className="catalogue-note">
         <h2>Ordering information</h2>
-        <p>For current prices, product availability, verified pack details and ordering assistance, please contact our sales team. Sending an enquiry does not place an order; orders and payments are subject to confirmation.</p>
+        <p>Retail prices are visible after sign-in to authorised ADICo accounts. For product availability, verified pack details and ordering assistance, please contact our sales team. Sending an enquiry does not place an order; orders and payments are subject to confirmation.</p>
         <Link href="/sales-enquiry">Ask our sales team about a product →</Link>
         <p><Link href="/retailer-interest">Interested in becoming an ADICo retailer? Enquire here →</Link></p>
       </section>
