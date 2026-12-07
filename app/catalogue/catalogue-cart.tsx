@@ -69,7 +69,7 @@ export function CatalogueCartPanel({ customer }: { customer: boolean }) {
           <button type="button" onClick={() => cart.remove(line.id)}>Remove</button>
         </div>)}
         <p><strong>Subtotal: {money(total)}</strong></p>
-        <p className="catalogue-status">Delivery charges, if applicable, must be confirmed by ADICo before fulfilment. The amount shown here is the product subtotal.</p>
+        <p className="catalogue-status">ADICo delivery costs are included in the listed product prices. No separate delivery fee is added at checkout.</p>
         {mixedCurrency ? <p role="alert">Remove items priced in another currency before checkout.</p> : <>
           <label>Your full name<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
           <label>Email address<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
