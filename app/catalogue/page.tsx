@@ -101,6 +101,7 @@ export default async function CataloguePage() {
           ))}
         </section>
       )}
+      <CatalogueCartPanel customer={isCustomer} />
       <section className="catalogue-note">
         <h2>ADICo local supply model</h2>
         <p>Suppliers serve retailers only in their verified home country. ADICo connects local suppliers with local retailers and coordinates product approval, pricing, orders and fulfilment. Cross-border supplier selling is not permitted.</p>
@@ -117,5 +118,6 @@ export default async function CataloguePage() {
         <div className="footer-bottom"><span>© {new Date().getFullYear()} ADICo Global. All rights reserved.</span><span>Owned and operated by ADICo</span></div>
       </footer>
     </main>
+    </CatalogueCartProvider>
   );
 }
