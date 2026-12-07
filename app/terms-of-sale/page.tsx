@@ -25,7 +25,7 @@ export default function TermsOfSalePage() {
         <p>ADICo Global offers products in selected countries. A product is available for purchase only where the website expressly indicates that it is available. Product availability, delivery options, currency, taxes and mandatory consumer rights may differ by country. These terms apply together with any country-specific information shown before checkout.</p>
         
         <h2>2. Product information and prices</h2>
-        <p>We aim to ensure that product descriptions, images, prices and availability are accurate and current. Images are illustrative where indicated. The price, currency, applicable taxes, delivery charges and any other mandatory charges for your order will be shown before you confirm payment. If information is materially incorrect, we will contact you before proceeding and you may decline the corrected order.</p>
+        <p>We aim to ensure that product descriptions, images, prices and availability are accurate and current. Images are illustrative where indicated. The product prices shown at checkout include ADICo delivery costs, and no separate delivery fee is added. The currency and any taxes or other legally required charges applicable to your market will be shown before you confirm payment. If information is materially incorrect, we will contact you before proceeding and you may decline the corrected order.</p>
         <p>Prices are not guaranteed until an order is accepted. We will not increase the agreed price after order acceptance unless you expressly agree or the change is permitted by applicable law.</p>
 
         <h2>3. Orders and order acceptance</h2>
