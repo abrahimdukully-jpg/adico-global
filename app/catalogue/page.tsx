@@ -18,10 +18,12 @@ export default async function CataloguePage() {
   const { data: { user } } = await supabase.auth.getUser();
   let canViewPrices = false;
   let localCountryCode: string | null = null;
-  let isAdmin = false;\n  let isCustomer = false;
+  let isAdmin = false;
+  let isCustomer = false;
   if (user) {
     const { data: profile } = await supabase.from("profiles").select("role,country_code").eq("id", user.id).maybeSingle();
-    isAdmin = profile?.role === "admin";\n    isCustomer = profile?.role === "customer";
+    isAdmin = profile?.role === "admin";
+    isCustomer = profile?.role === "customer";
     localCountryCode = profile?.country_code?.toUpperCase() ?? null;
     if (isAdmin || profile?.role === "regional_rep" || profile?.role === "customer") canViewPrices = true;
     if (profile?.role === "retailer") {
@@ -52,7 +54,8 @@ export default async function CataloguePage() {
   const countryName = localCountryCode ? new Intl.DisplayNames(["en"], { type: "region" }).of(localCountryCode) : null;
 
   return (
-    <CatalogueCartProvider>\n    <main className="catalogue-page">
+    <CatalogueCartProvider>
+    <main className="catalogue-page">
       <header className="catalogue-header">
         <Link href="/">← ADICo Global</Link>
         <span>ADICo GLOBAL PRODUCT CATALOGUE</span>
@@ -87,7 +90,8 @@ export default async function CataloguePage() {
                         <h3>{product.name}</h3>
                         {product.description ? <p>{product.description}</p> : null}
                         <p><strong>Local market:</strong> {countries.length ? countries.join(", ") : "Not assigned"}</p>
-                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : isAdmin ? <span className="catalogue-product-price">Retail price not configured — update product pricing in Admin</span> : <Link className="catalogue-product-price" href={user ? "/retailer-interest" : "/sign-in"}>{user ? "Price available to approved retailers →" : "Sign in to view price →"}</Link>}\n                        {isCustomer && privatePrice ? <AddToCartButton product={{ id: product.id, name: product.name, price: Number(privatePrice.retail_price), currency: privatePrice.currency_code || "USD" }} /> : null}
+                        {canViewPrices && price ? <strong className="catalogue-product-price">{price}</strong> : isAdmin ? <span className="catalogue-product-price">Retail price not configured — update product pricing in Admin</span> : <Link className="catalogue-product-price" href={user ? "/retailer-interest" : "/sign-in"}>{user ? "Price available to approved retailers →" : "Sign in to view price →"}</Link>}
+                        {isCustomer && privatePrice ? <AddToCartButton product={{ id: product.id, name: product.name, price: Number(privatePrice.retail_price), currency: privatePrice.currency_code || "USD" }} /> : null}
                       </div>
                     </article>
                   );
